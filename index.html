@@ -5162,7 +5162,7 @@ const UA0=navigator.userAgent,CL=!!self.claude,IOS=/iP(hone|ad|od)/.test(UA0)||/
  WV=!ALONE&&(/\bwv\b/.test(UA0)||/iP(hone|ad|od)/.test(UA0)&&!/Safari\//.test(UA0)),HOSTED=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
 let PRE=!CL&&WV&&!canS();
 const HERE='https://crissbell.github.io/Claude-test/',ADR=()=>HOSTED?location.href.split('#')[0]:HERE,dayN=()=>parts0(Date.now()).map(x=>String(x).padStart(2,'0')).join('-'),fname=t=>t.replace(/[\u200c\s]+/g,' ').replace(/[^\p{L}\p{N}\p{M} ._-]/gu,'').trim();
-const capOf=n=>(async()=>{try{return await self.claude?.use?.(n)||null}catch{return null}})(),AS=capOf('assets'),VER=49;
+const capOf=n=>(async()=>{try{return await self.claude?.use?.(n)||null}catch{return null}})(),AS=capOf('assets'),VER=50;
 // گزارش مرحله‌ها فقط برای پیدا کردن خطاست: نام شخص، تاریخ تولد و نام فایل در آن نمی‌آید
 const note=async(id,x)=>{try{const d=await capOf('db');if(d&&await AS)await d.doc('out/'+id).set(JSON.parse(JSON.stringify({...x,at:new Date().toISOString(),v:VER,ua:navigator.userAgent.slice(0,200)})))}catch(e){console.warn('note',e?.code||e)}},
  log=(step,code='',kind='',size=0)=>note('log-'+(self.lq=(self.lq??-1)+1)%60,{t:'log',step,code:String(code),kind,size});
@@ -5223,12 +5223,12 @@ async function give(name,data,kind,bad){const say=(t,h)=>{if(!$('svm'))return;$(
  if(TOUCH&&canS()){const F=new File([data],name,{type:mime(name)});try{await navigator.share({files:[F]});return say('')}catch(e){if(e?.name=='AbortError')return say('');if(WV){PRE=true;top0();return bad?.('share '+e?.name)}}}
  if(PRE)return bad?bad(''):say(L('از پیش‌نمایش چیزی ذخیره نمی‌شود.','Nothing can be saved from the preview.'));try{pull(name,data)}catch{say(L('مرورگر فایل را نگرفت. راه‌های پایین را ببین.','The browser did not take the file. See the ways below.'),1)}}
 // نوار بالای صفحه، فقط در پیش‌نمایش
-const top0=()=>{const e=$('pre');e.hidden=!PRE;if(PRE)e.innerHTML=`<p>${preTxt()}</p>${preBtn()}`};
+let upd=false;const top0=()=>{const e=$('pre');e.hidden=!PRE&&!upd;if(PRE)e.innerHTML=`<p>${preTxt()}</p>${preBtn()}`;else if(upd)e.innerHTML=`<p>${L('نسخه‌ی تازه‌ی لوح آماده است.','A new version of the Tablet is ready.')}</p><div class="act"><button type="button" class="gob" onclick="location.reload()">${L('باز کردن نسخه‌ی تازه','Open the new version')}</button></div>`};
 // اپ روی صفحه‌ی گوشی: فقط وقتی لوح نشانی اینترنتی خودش را دارد
 let insE=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();insE=e;insT()});addEventListener('appinstalled',()=>{insE=null;insT()});
 const insT=()=>{const e=$('ins');if(!HOSTED||ALONE||WV||!TOUCH||store.get('l7.ins',0)||!(IOS||insE))return e.hidden=true;e.hidden=false;e.innerHTML=`<p>${insE?L('لوح را مثل یک اپ روی گوشی نصب کن؛ بی‌اینترنت هم باز می‌شود.','Install the Tablet as an app; it opens without internet too.'):L('لوح را مثل یک اپ روی صفحه‌ی گوشی بگذار: دکمه‌ی اشتراک Safari، بعد «Add to Home Screen». بی‌اینترنت هم باز می‌شود.','Put the Tablet on your Home Screen like an app: Safari’s share button, then Add to Home Screen. It opens without internet too.')}</p><div class="act">${insE?`<button type="button" data-y>${L('نصب','Install')}</button>`:''}<button type="button" class="b2" data-n0>${L('باشد','OK')}</button></div>`;
  e.onclick=x=>{const b=x.target.closest('button');if(!b)return;if('y'in b.dataset){insE?.prompt();insE=null}else store.set('l7.ins',1);insT()}};
-if(HOSTED&&self===top&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e?.name));
+if(HOSTED&&self===top&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]')){const w=navigator.serviceWorker;w.addEventListener('message',e=>{if(e.data=='new'){upd=true;top0()}});w.startMessages();w.register('sw.js').catch(e=>console.warn('sw',e?.name))}
 const place=async()=>{top0();insT();const e=$('dls'),d=CL?await DL:null,x=CL?await AS:null;e.hidden=!CL||!!d;if(CL&&!d)e.innerHTML=x?L('ذخیره‌ی مستقیم در این نسخه‌ی برنامه بسته است. بعد از ساختن فایل، «راه دوم: لینک فایل» یا چاپِ خود گوشی را بزن.','Direct saving is closed in this version of the app. After building a file, use “Second way: a file link” or the phone’s own print.'):L('ذخیره‌ی مستقیم اینجا بسته است. نشانی لوح را در Safari باز کن.','Direct saving is closed here. Open the Tablet’s address in Safari.')};
 if(self.claude)DL.then(d=>note('open',{t:'open',downloads:!!d,keep}));
 // ---------- عکس از هر بخش صفحه، همان‌طور که دیده می‌شود ----------
