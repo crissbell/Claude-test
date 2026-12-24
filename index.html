@@ -4356,7 +4356,7 @@ laid|Laidlaw, Riches and Renunciation, 1995|OL2926545W
 alas|UNESCO, Ritual journeys in La Paz during Alasita|https://ich.unesco.org/en/RL/01182
 izu|Zhong, The Origin of Modern Shinto in Japan, 2016|OL19739880W
 yasui|Yasui Konpiragu Shrine|https://www.gltjp.com/en/directory/item/14263/
-key|Science Museum, Brass forty-key bowl|https://collection.sciencemuseumgroup.org.uk/objects/co108418
+key|Science Museum, Brass forty-key bowl|https://collection.sciencemuseumgroup.org.uk/objects/co108418/brass-forty-key-bowl
 key2|واکاوی نمود مضامین تعویذ جام چهل‌کلید در دوره‌ی صفوی، دانشگاه آزاد|https://sanad.iau.ir/en/Journal/DownloadFile/1122315
 welch|Welch, Chinese Art: A Guide to Motifs and Visual Imagery, 2008|OL3267641W
 well|Weller et al., Variation and Persistence in Latin American Beliefs About Evil Eye, 2014|10.1177/1069397114539268
@@ -5162,7 +5162,7 @@ const UA0=navigator.userAgent,CL=!!self.claude,IOS=/iP(hone|ad|od)/.test(UA0)||/
  WV=!ALONE&&(/\bwv\b/.test(UA0)||/iP(hone|ad|od)/.test(UA0)&&!/Safari\//.test(UA0)),HOSTED=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
 let PRE=!CL&&WV&&!canS();
 const HERE='https://crissbell.github.io/Claude-test/',ADR=()=>HOSTED?location.href.split('#')[0]:HERE,dayN=()=>parts0(Date.now()).map(x=>String(x).padStart(2,'0')).join('-'),fname=t=>t.replace(/[\u200c\s]+/g,' ').replace(/[^\p{L}\p{N}\p{M} ._-]/gu,'').trim();
-const capOf=n=>(async()=>{try{return await self.claude?.use?.(n)||null}catch{return null}})(),AS=capOf('assets'),VER=50;
+const capOf=n=>(async()=>{try{return await self.claude?.use?.(n)||null}catch{return null}})(),AS=capOf('assets'),VER=51;
 // گزارش مرحله‌ها فقط برای پیدا کردن خطاست: نام شخص، تاریخ تولد و نام فایل در آن نمی‌آید
 const note=async(id,x)=>{try{const d=await capOf('db');if(d&&await AS)await d.doc('out/'+id).set(JSON.parse(JSON.stringify({...x,at:new Date().toISOString(),v:VER,ua:navigator.userAgent.slice(0,200)})))}catch(e){console.warn('note',e?.code||e)}},
  log=(step,code='',kind='',size=0)=>note('log-'+(self.lq=(self.lq??-1)+1)%60,{t:'log',step,code:String(code),kind,size});
